@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI CV Studio | Professional CV Builder</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      color: #17233c;
+    }
+    header {
+      background: #101d3a;
+      color: white;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h2 { margin: 0; }
+    header span { color: #64d6bb; }
+    .hero {
+      text-align: center;
+      padding: 75px 20px;
+      background: linear-gradient(135deg,#101d3a,#263e70);
+      color: white;
+    }
+    .hero h1 {
+      font-size: 42px;
+      margin: 0 0 15px;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #d9e3f6;
+    }
+    .btn {
+      display: inline-block;
+      background: #16b995;
+      color: white;
+      padding: 15px 28px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .container {
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 25px;
+    }
+    .panel {
+      background: white;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 5px 25px #17233c12;
+      margin-bottom: 25px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0 18px;
+      border: 1px solid #d5dbea;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+    label { font-weight: bold; }
+    #preview {
+      display: none;
+      background: white;
+      padding: 30px;
+      border: 1px solid #ddd;
+      line-height: 1.7;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #101d3a;
+      color: white;
+    }
+    @media(max-width:600px) {
+      .hero h1 { font-size: 30px; }
+      header { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>AI CV <span>Studio</span></h2>
+  <strong>Build Your Future</strong>
+</header>
+
+<section class="hero">
+  <h1>Your Career Deserves a Great CV.</h1>
+  <p>Create a professional CV and stand out
+     from the competition.</p>
+  <a href="#builder" class="btn">Create My CV</a>
+</section>
+
+<main class="container">
+  <section class="panel" id="builder">
+    <h2>Create Your Professional CV</h2>
+    <p>Enter your details to create your CV preview.</p>
+
+    <form id="cvForm">
+      <label>Full Name</label>
+      <input id="name" required placeholder="Your full name">
+
+      <label>Email Address</label>
+      <input id="email" type="email" required
+        placeholder="Your email">
+
+      <label>Phone Number</label>
+      <input id="phone" required placeholder="Your phone number">
+
+      <label>Professional Profile</label>
+      <textarea id="profile" rows="4"
+        placeholder="Tell employers about yourself"></textarea>
+
+      <label>Education</label>
+      <textarea id="education" rows="3"
+        placeholder="Your qualifications and schools"></textarea>
+
+      <label>Work Experience</label>
+      <textarea id="experience" rows="4"
+        placeholder="Your previous jobs and responsibilities"></textarea>
+
+      <label>Skills</label>
+      <textarea id="skills" rows="3"
+        placeholder="Your professional skills"></textarea>
+
+      <button class="btn" type="submit">
+        Generate CV Preview
+      </button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Your CV Preview</h2>
+    <div id="preview"></div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 AI CV Studio. All rights reserved.</p>
+  <p>Professional CVs. Better Opportunities.</p>
+</footer>
+
+<script>
+  document.getElementById("cvForm").addEventListener(
+    "submit", function(event) {
+      event.preventDefault();
+
+      const fields = ["name","email","phone","profile",
+                      "education","experience","skills"];
+
+      const values = {};
+      fields.forEach(id => {
+        values[id] = document.getElementById(id).value;
+      });
+
+      const preview = document.getElementById("preview");
+
+      preview.innerHTML = `
+        <h1>${escapeHTML(values.name)}</h1>
+        <p>${escapeHTML(values.email)} |
+           ${escapeHTML(values.phone)}</p>
+        <hr>
+        <h3>Professional Profile</h3>
+        <p>${escapeHTML(values.profile)}</p>
+        <h3>Education</h3>
+        <p>${escapeHTML(values.education)}</p>
+        <h3>Work Experience</h3>
+        <p>${escapeHTML(values.experience)}</p>
+        <h3>Skills</h3>
+        <p>${escapeHTML(values.skills)}</p>
+        <p><em>AI CV Studio</em></p>
+      `;
+
+      preview.style.display = "block";
+      preview.scrollIntoView({behavior:"smooth"});
+    }
+  );
+
+  function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, char => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;",
+      '"':"&quot;", "'":"&#039;"
+    })[char]);
+  }
+</script>
+
+</body>
+</html>
