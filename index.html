@@ -270,6 +270,59 @@ preview.className=style;
 preview.style.display="block";
 preview.scrollIntoView({behavior:"smooth"});
 });
-</script>
+// CV Studio Zimbabwe - Pesepay Sandbox Checkout
+const packagePanel = document
+  .querySelector('input[name="package"]')
+  .closest(".panel");
+
+const paymentButton = document.createElement("button");
+paymentButton.type = "button";
+paymentButton.className = "btn";
+paymentButton.textContent = "Proceed to Sandbox Payment";
+
+packagePanel.appendChild(paymentButton);
+
+paymentButton.addEventListener("click", async function () {
+  const packageKey = document.querySelector(
+    'input[name="package"]:checked'
+  ).value;
+
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    alert("Please enter your email address first.");
+    document.getElementById("email").focus();
+    return;
+  }
+
+  paymentButton.disabled = true;
+  paymentButton.textContent = "Connecting to Pesepay...";
+
+  try {
+    const response = await fetch("/api/checkout", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        packageKey,
+        email
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.checkoutUrl) {
+      throw new Error(result.error || "Checkout failed.");
+    }
+
+    window.location.href = result.checkoutUrl;
+
+  } catch (error) {
+    alert("Payment connection failed. Please try again.");
+    paymentButton.disabled = false;
+    paymentButton.textContent = "Proceed to Sandbox Payment";
+  }
+});</script>
 </body>
 </html>
