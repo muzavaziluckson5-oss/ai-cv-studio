@@ -2,6 +2,11 @@ name = "ai-cv-studio"
 main = "worker.js"
 compatibility_date = "2026-11-27"
 
+[[d1_databases]]
+binding = "DB"
+database_name = "cv-studio-db"
+database_id = "93e977a1-fdbe-478f-a142-b254d3947ca5"
+
 [assets]
 directory = "."
 binding = "ASSETS"
